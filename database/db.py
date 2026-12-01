@@ -2,7 +2,7 @@ import sqlite3
 
 class VehicleDatabase:
     # prepare the vehicle database
-    def __init__(self, database_path):  # self = this repository, database_path = the SQLite file to use
+    def __init__(self, database_path):  # database_path = the SQLite file to use
         '''
         store the database path and creates the vehicles table if needed.
         '''
@@ -26,17 +26,13 @@ class VehicleDatabase:
             connection.close()
 
     # open database connection
-    def connect(self):  # self = this repository
-        '''
-        connecsts to the saved SQLite path and configures rows so their columns can be read by name
-        returns: open SQLite connection
-        '''
+    def connect(self): 
         connection = sqlite3.connect(self.database_path)
         connection.row_factory = sqlite3.Row
         return connection
 
     # read all rows from the vehicles table
-    def list_vehicles(self):  # self = this repository
+    def list_vehicles(self):
         '''
         reads vehicles in SQLite row order and converts each row to a dictionary
         returns: a list of vehicle dictionaries, or an empty list if the table is empty
@@ -52,7 +48,7 @@ class VehicleDatabase:
             connection.close()
 
     # look up saved vehicle by VIN
-    def get_vehicle(self, vin):  # self = this repository, vin = the VIN to look up
+    def get_vehicle(self, vin):  # vin = the VIN to look up
         '''
         reads the row with the matching VIN. The lookup ignores letter case
         returns: a vehicle dictionary, or None if no row matches
@@ -69,7 +65,7 @@ class VehicleDatabase:
             connection.close()
 
     # insert vehicle into the database
-    def create_vehicle(self, vehicle):  # self = this repository, vehicle = the seven validated fields plus the generated VIN
+    def create_vehicle(self, vehicle):  # vehicle = the seven validated fields plus the generated VIN
         '''
         writes the supplied fields and reads back the row SQLite created.
         returns: saved vehicle as a dictionary, including server-generated VIN.
@@ -92,7 +88,7 @@ class VehicleDatabase:
             connection.close()
 
     # update stored vehicle fields
-    def update_vehicle(self, vin, vehicle):  # self = this repository, vin = the VIN to look up, vehicle = the validated vehicle fields
+    def update_vehicle(self, vin, vehicle):  # vin = the VIN to look up, vehicle = the validated vehicle fields
         '''
         Uses VIN to find the row and replaces editable fields while keeping its og VIN
         returns: updated vehicle as a dictionary or None if no row matches
@@ -121,7 +117,7 @@ class VehicleDatabase:
             connection.close()
 
     # delete vehicle from the database
-    def delete_vehicle(self, vin):  # self = this repository, vin = the VIN to look up
+    def delete_vehicle(self, vin):  # vin = the VIN to look up
         '''
         delets the row with the given VIN and checks how many rows were removed
         returns: true if a vehicle was deleted otherwise false

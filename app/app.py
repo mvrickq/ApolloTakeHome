@@ -9,8 +9,8 @@ from .validation import validate_vehicle
 # reject number values that are invalid in json
 def reject_non_json_number(value):
     '''
-    rejects nan, infinity, and -infinity when reading the request body.
-    returns: never returns because it raises valueerror.
+    rejects nan, infinity, and -infinity when reading the request body
+    raises valueerror
     '''
     raise ValueError(f"{value} is not a valid json number.")
 
@@ -18,8 +18,8 @@ def reject_non_json_number(value):
 # read and validate the vehicle from the request body
 def read_vehicle():
     '''
-    parses the request body and checks the seven editable vehicle fields.
-    returns: (vehicle, none) on success, or (none, error_response) on failure.
+    parses the request body and checks the seven editable vehicle fields
+    returns: (vehicle, none) on success or (none, error_response) on failure
     '''
 
     # check that the request is sent as json
@@ -49,7 +49,7 @@ def read_vehicle():
 
 
 # create the flask app and register its five routes
-def create_app(database_path="vehicles.db"):  # database_path = the sqlite file to use
+def create_app(database_path): # database_path = the sqlite file to use
     '''
     connects routes to the vehicle repository
     returns: configured flask application
@@ -88,8 +88,8 @@ def create_app(database_path="vehicles.db"):  # database_path = the sqlite file 
     @app.get("/vehicle/<vin>")
     def get_vehicle(vin):  # vin = the vehicle identifier from the url
         '''
-        looks up the vehicle using its vin.
-        returns: the vehicle and 200, or a json error and 404 if it is missing.
+        looks up the vehicle using its vin
+        returns: the vehicle and 200, or a json error and 404 if it is missing
         '''
         vehicle = repository.get_vehicle(vin)
         if vehicle is None:
@@ -119,7 +119,7 @@ def create_app(database_path="vehicles.db"):  # database_path = the sqlite file 
     def delete_vehicle(vin):  # vin = the identifier of the vehicle to delete
         '''
         deletes the vehicle with the given vin
-        returns: empty body and 204 or json error and 404 if missing.
+        returns: empty body and 204 or json error and 404 if missing
         '''
         deleted = repository.delete_vehicle(vin)
         if not deleted:
