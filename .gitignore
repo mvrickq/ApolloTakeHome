@@ -1,0 +1,12 @@
+# sql database files
+*.db
+*.sqlite
+*.sqlite3
+
+# venv environment
+.venv/
+venv/
+
+# cache files
+__pycache__/
+*.pyc
